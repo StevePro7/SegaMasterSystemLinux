@@ -1,6 +1,6 @@
 M:game_screen
 F:Fgame_screen$vram_write$0_0$0({2}DF,SV:S),C,0,0,0,0,0
-S:Lgame_screen.vram_write$size$1_0$136({2}SI:U),B,1,4
+S:Lgame_screen.vram_write$size$1_0$137({2}SI:U),B,1,4
 S:Lgame_screen.vram_write$source$1_0$0({2}DG,SC:U),R,0,0,[e,d]
 S:Lgame_screen.vram_write$address$1_0$0({2}SI:U),R,0,0,[l,h]
 F:Fgame_screen$game_frame_interrupt$0_0$0({2}DF,SV:S),C,0,0,0,0,0
@@ -19,12 +19,14 @@ S:G$SMS_VDPControlPort$0_0$0({1}SC:U),I,0,0
 S:G$vdp_data_port$0_0$0({1}SC:U),I,0,0
 S:G$engine_content_manager_load_boot_tiles$0_0$0({2}DF,SV:S),C,0,0
 S:G$engine_content_manager_load_title$0_0$0({2}DF,SV:S),C,0,0
-S:G$orig_screen_setup$0_0$0({2}DF,SV:S),C,0,0
+S:G$orig_stage_sequencer$0_0$0({2}DF,SV:S),C,0,0
 S:G$orig_stage_start$0_0$0({2}DF,SV:S),C,0,0
+S:G$orig_stage_timer$0_0$0({2}DF,SV:S),C,0,0
+S:G$map_advance_stage_counter$0_0$0({2}DF,SV:S),C,0,0
+S:G$orig_screen_setup$0_0$0({2}DF,SV:S),C,0,0
 S:G$orig_decode_stage_tiles$0_0$0({2}DF,SV:S),C,0,0
 S:G$orig_decode_stage_map$0_0$0({2}DF,SV:S),C,0,0
 S:G$orig_object_update$0_0$0({2}DF,SV:S),C,0,0
-S:G$orig_stage_sequencer$0_0$0({2}DF,SV:S),C,0,0
 S:G$orig_scroll_prepare$0_0$0({2}DF,SV:S),C,0,0
 S:G$orig_map_trigger$0_0$0({2}DF,SV:S),C,0,0
 S:G$orig_map_next$0_0$0({2}DF,SV:S),C,0,0
@@ -36,7 +38,6 @@ S:G$orig_player_update$0_0$0({2}DF,SV:S),C,0,0
 S:G$orig_timer_update$0_0$0({2}DF,SV:S),C,0,0
 S:G$orig_score_update$0_0$0({2}DF,SV:S),C,0,0
 S:G$orig_hud_update$0_0$0({2}DF,SV:S),C,0,0
-S:G$orig_stage_timer$0_0$0({2}DF,SV:S),C,0,0
 S:G$SMS_init$0_0$0({2}DF,SV:S),C,0,0
 S:G$SMS_VDPturnOnFeature$0_0$0({2}DF,SV:S),C,0,0
 S:G$SMS_VDPturnOffFeature$0_0$0({2}DF,SV:S),C,0,0

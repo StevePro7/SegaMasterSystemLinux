@@ -1,0 +1,66 @@
+;!FILE pool_manager.asm
+XL3
+H 9 areas 24 global symbols
+M pool_manager
+O -mz80
+S .__.ABS. Def000000
+A _CODE size 26 flags 0 addr 0
+S A$pool_manager$100 Def000025
+S G$pool_any_active$0$0 Def000000
+S _pool_any_active Def000000
+S A$pool_manager$60 Def000008
+S A$pool_manager$61 Def00000A
+S A$pool_manager$52 Def000000
+S A$pool_manager$80 Def00001A
+S A$pool_manager$53 Def000001
+S A$pool_manager$81 Def00001B
+S A$pool_manager$72 Def000011
+S A$pool_manager$82 Def00001C
+S A$pool_manager$73 Def000013
+S A$pool_manager$92 Def000021
+S A$pool_manager$83 Def00001D
+S A$pool_manager$66 Def00000D
+S A$pool_manager$57 Def000002
+S A$pool_manager$67 Def00000E
+S A$pool_manager$58 Def000003
+S A$pool_manager$68 Def00000F
+S A$pool_manager$59 Def000004
+S A$pool_manager$87 Def00001E
+S A$pool_manager$78 Def000016
+S A$pool_manager$97 Def000022
+S A$pool_manager$88 Def00001F
+S A$pool_manager$79 Def000019
+S C$pool_manager.c$12$0_0$3 Def000000
+S A$pool_manager$98 Def000023
+S C$pool_manager.c$21$1_0$3 Def00001E
+S A$pool_manager$99 Def000024
+S C$pool_manager.c$20$2_0$4 Def000016
+S C$pool_manager.c$23$1_0$3 Def000021
+S C$pool_manager.c$14$1_0$3 Def000002
+S C$pool_manager.c$24$1_0$3 Def000022
+S C$pool_manager.c$16$2_0$4 Def00000D
+S C$pool_manager.c$18$3_0$5 Def000011
+A _DATA size 0 flags 0 addr 0
+A _INITIALIZED size 0 flags 0 addr 0
+A _DABS size 0 flags 8 addr 0
+A _HOME size 0 flags 0 addr 0
+A _GSINIT size 0 flags 0 addr 0
+A _GSFINAL size 0 flags 0 addr 0
+A _INITIALIZER size 0 flags 0 addr 0
+A _CABS size 0 flags 8 addr 0
+T 00 00 00
+R 00 00 00 00
+T 00 00 00 F5 E3 D1 D5 FD 21 04 00 FD 39 FD 4E 00
+R 00 00 00 00
+T 0D 00 00
+R 00 00 00 00
+T 0D 00 00 1A 07 30 05 3E 01 C3 22 00
+R 00 00 00 00 00 0A 00 00
+T 16 00 00
+R 00 00 00 00
+T 16 00 00 21 20 00 19 EB 33 33 D5 0D 20 EC AF
+R 00 00 00 00
+T 22 00 00
+R 00 00 00 00
+T 22 00 00 C1 E1 33 E9
+R 00 00 00 00

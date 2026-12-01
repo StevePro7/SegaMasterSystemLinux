@@ -1,5 +1,5 @@
 #include "original_ram.h"
 
-void foo()
-{
-}
+#ifdef _CONSOLE
+uint8_t orig_host_ram[ ORIG_HOST_RAM_SIZE ];
+#endif

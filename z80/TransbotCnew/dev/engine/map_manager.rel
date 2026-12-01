@@ -1,0 +1,151 @@
+;!FILE map_manager.asm
+XL3
+H 9 areas 5D global symbols
+M map_manager
+O -mz80
+S .__.ABS. Def000000
+A _CODE size 77 flags 0 addr 0
+S _orig_stage_timer Def000058
+S C$map_manager.c$9$0_0$4 Def000000
+S XG$orig_stage_timer$0$0 Def000074
+S A$map_manager$210 Def000071
+S A$map_manager$120 Def00002F
+S A$map_manager$102 Def00001C
+S G$map_advance_stage_counter$0$0 Def000018
+S A$map_manager$121 Def000030
+S A$map_manager$103 Def00001E
+S A$map_manager$221 Def000074
+S A$map_manager$140 Def000047
+S A$map_manager$131 Def00003E
+S Fmap_manager$map_refresh_countdown$0$0 Def000000
+S A$map_manager$141 Def00004A
+S A$map_manager$114 Def000027
+S A$map_manager$205 Def00006B
+S A$map_manager$115 Def00002A
+S A$map_manager$152 Def000051
+S A$map_manager$143 Def00004C
+S A$map_manager$125 Def000031
+S A$map_manager$107 Def000020
+S A$map_manager$153 Def000054
+S A$map_manager$135 Def000041
+S A$map_manager$126 Def000034
+S A$map_manager$108 Def000023
+S A$map_manager$136 Def000042
+S A$map_manager$127 Def000036
+S A$map_manager$109 Def000024
+S A$map_manager$209 Def00006E
+S A$map_manager$164 Def000055
+S A$map_manager$137 Def000044
+S A$map_manager$128 Def000038
+S A$map_manager$119 Def00002C
+S A$map_manager$183 Def00005D
+S A$map_manager$147 Def00004F
+S A$map_manager$138 Def000045
+S A$map_manager$129 Def00003B
+S A$map_manager$193 Def000065
+S A$map_manager$139 Def000046
+S A$map_manager$177 Def000058
+S _map_advance_stage_counter Def000018
+S A$map_manager$178 Def00005B
+S A$map_manager$197 Def000069
+S A$map_manager$188 Def000060
+S A$map_manager$179 Def00005C
+S A$map_manager$198 Def00006A
+S A$map_manager$189 Def000064
+S C$map_manager.c$60$1_0$12 Def000074
+S C$map_manager.c$51$1_0$12 Def000060
+S C$map_manager.c$42$1_0$12 Def000058
+S C$map_manager.c$61$1_0$12 Def000074
+S C$map_manager.c$52$1_0$12 Def000065
+S C$map_manager.c$34$3_0$10 Def00004F
+S C$map_manager.c$53$1_0$12 Def000069
+S C$map_manager.c$46$1_0$12 Def000058
+S A$map_manager$63 Def000008
+S A$map_manager$73 Def00000F
+S A$map_manager$64 Def00000B
+S A$map_manager$74 Def000012
+S A$map_manager$65 Def00000C
+S A$map_manager$56 Def000000
+S C$map_manager.c$55$2_0$14 Def00006B
+S XG$map_advance_stage_counter$0$0 Def000055
+S A$map_manager$84 Def000017
+S A$map_manager$75 Def000014
+S A$map_manager$57 Def000003
+S C$map_manager.c$59$1_0$12 Def00006E
+S C$map_manager.c$56$2_0$14 Def00006B
+S C$map_manager.c$48$2_0$13 Def00005D
+S A$map_manager$76 Def000016
+S A$map_manager$58 Def000004
+S XFmap_manager$map_refresh_countdown$0$0 Def000017
+S A$map_manager$59 Def000007
+S A$map_manager$69 Def00000D
+S A$map_manager$97 Def000018
+S A$map_manager$98 Def00001B
+S C$map_manager.c$11$1_0$4 Def000000
+S C$map_manager.c$12$1_0$4 Def000008
+S C$map_manager.c$21$1_0$7 Def000018
+S G$orig_stage_timer$0$0 Def000058
+S C$map_manager.c$40$1_0$7 Def000055
+S C$map_manager.c$14$2_0$5 Def00000D
+S C$map_manager.c$17$1_0$4 Def000017
+S C$map_manager.c$15$2_0$5 Def00000F
+S C$map_manager.c$30$2_0$9 Def000027
+S C$map_manager.c$24$1_0$7 Def00001C
+S C$map_manager.c$31$2_0$9 Def00002C
+S C$map_manager.c$32$2_0$9 Def000031
+S C$map_manager.c$26$2_0$8 Def000020
+S C$map_manager.c$19$1_0$7 Def000018
+S C$map_manager.c$39$1_0$7 Def000055
+S C$map_manager.c$36$2_0$9 Def000051
+A _DATA size 0 flags 0 addr 0
+A _INITIALIZED size 0 flags 0 addr 0
+A _DABS size 0 flags 8 addr 0
+A _HOME size 0 flags 0 addr 0
+A _GSINIT size 0 flags 0 addr 0
+A _GSFINAL size 0 flags 0 addr 0
+A _INITIALIZER size 0 flags 0 addr 0
+A _CABS size 0 flags 8 addr 0
+T 00 00 00
+R 00 00 00 00
+T 00 00 00 3A 88 C1 3D 21 88 C1 77 3A 88 C1 B7 C0
+R 00 00 00 00
+T 0D 00 00 36 48 3A 85 C1 CB FF 2E 85 77 C9
+R 00 00 00 00
+T 18 00 00
+R 00 00 00 00
+T 18 00 00 3A 5A C1 3C FE 10 30 07 21 5A C1 77 C3
+R 00 00 00 00
+T 25 00 00 00 00
+R 00 00 00 00 00 03 00 00
+T 27 00 00
+R 00 00 00 00
+T 27 00 00 21 5A C1 36 00 3A 59 C1 3C 4F 3A 52 C1
+R 00 00 00 00
+T 34 00 00 CB 6F 28 06 11 03 00 C3 41 00
+R 00 00 00 00 00 0B 00 00
+T 3E 00 00
+R 00 00 00 00
+T 3E 00 00 11 09 00
+R 00 00 00 00
+T 41 00 00
+R 00 00 00 00
+T 41 00 00 79 06 00 93 78 9A E2 4C 00 EE 80
+R 00 00 00 00 00 0A 00 00
+T 4C 00 00
+R 00 00 00 00
+T 4C 00 00 FA 51 00 0E 00
+R 00 00 00 00 00 04 00 00
+T 51 00 00
+R 00 00 00 00
+T 51 00 00 21 59 C1 71 C3 00 00
+R 00 00 00 00 00 08 00 00
+T 58 00 00
+R 00 00 00 00
+T 58 00 00 3A 77 C1 07 D0 C3 60 00
+R 00 00 00 00 00 09 00 00
+T 60 00 00
+R 00 00 00 00
+T 60 00 00 ED 4B 86 C1 0B ED 43 86 C1 78 B1 C2
+R 00 00 00 00
+T 6C 00 00 00 00 21 C2 01 22 86 C1 C3 18 00
+R 00 00 00 00 00 03 00 00 00 0C 00 00

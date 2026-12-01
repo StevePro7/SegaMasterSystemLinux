@@ -1,10 +1,12 @@
 M:original_game
-S:G$orig_screen_setup$0_0$0({2}DF,SV:S),C,0,0
+S:G$orig_stage_sequencer$0_0$0({2}DF,SV:S),C,0,0
 S:G$orig_stage_start$0_0$0({2}DF,SV:S),C,0,0
+S:G$orig_stage_timer$0_0$0({2}DF,SV:S),C,0,0
+S:G$map_advance_stage_counter$0_0$0({2}DF,SV:S),C,0,0
+S:G$orig_screen_setup$0_0$0({2}DF,SV:S),C,0,0
 S:G$orig_decode_stage_tiles$0_0$0({2}DF,SV:S),C,0,0
 S:G$orig_decode_stage_map$0_0$0({2}DF,SV:S),C,0,0
 S:G$orig_object_update$0_0$0({2}DF,SV:S),C,0,0
-S:G$orig_stage_sequencer$0_0$0({2}DF,SV:S),C,0,0
 S:G$orig_scroll_prepare$0_0$0({2}DF,SV:S),C,0,0
 S:G$orig_map_trigger$0_0$0({2}DF,SV:S),C,0,0
 S:G$orig_map_next$0_0$0({2}DF,SV:S),C,0,0
@@ -16,7 +18,6 @@ S:G$orig_player_update$0_0$0({2}DF,SV:S),C,0,0
 S:G$orig_timer_update$0_0$0({2}DF,SV:S),C,0,0
 S:G$orig_score_update$0_0$0({2}DF,SV:S),C,0,0
 S:G$orig_hud_update$0_0$0({2}DF,SV:S),C,0,0
-S:G$orig_stage_timer$0_0$0({2}DF,SV:S),C,0,0
 S:G$boot_font$0_0$0({0}DA0d,SC:U),D,0,0
 S:G$boot_tiles_a$0_0$0({0}DA0d,SC:U),D,0,0
 S:G$boot_tiles_b$0_0$0({0}DA0d,SC:U),D,0,0

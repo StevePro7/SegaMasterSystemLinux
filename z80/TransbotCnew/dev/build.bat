@@ -10,10 +10,14 @@ set /a _started=_hours*60*60*100+_min*60*100+_sec*100+_cs
 cd engine
 sdcc --debug -c -mz80 --opt-code-speed --peep-file ../peep-rules.txt --std-c99 content_manager.c
 sdcc --debug -c -mz80 --opt-code-speed --peep-file ../peep-rules.txt --std-c99 rle_manager.c
+sdcc --debug -c -mz80 --opt-code-speed --peep-file ../peep-rules.txt --std-c99 pool_manager.c
+sdcc --debug -c -mz80 --opt-code-speed --peep-file ../peep-rules.txt --std-c99 map_manager.c
+sdcc --debug -c -mz80 --opt-code-speed --peep-file ../peep-rules.txt --std-c99 stage_manager.c
 cd ..
 
 cd object
 sdcc --debug -c -mz80 --opt-code-speed --peep-file ../peep-rules.txt --std-c99 original_ram.c
+sdcc --debug -c -mz80 --opt-code-speed --peep-file ../peep-rules.txt --std-c99 sprite_object.c
 cd ..
 
 cd screen
@@ -48,7 +52,11 @@ sdcc --debug  -o output.ihx --Werror --opt-code-speed -mz80 --no-std-crt0 --data
 ../lib/SMSlib.lib ^
 engine/content_manager.rel ^
 engine/rle_manager.rel ^
+engine/pool_manager.rel ^
+engine/map_manager.rel ^
+engine/stage_manager.rel ^
 object/original_ram.rel ^
+object/sprite_object.rel ^
 screen/game_screen.rel ^
 screen/title_screen.rel ^
 source/original_game.rel ^

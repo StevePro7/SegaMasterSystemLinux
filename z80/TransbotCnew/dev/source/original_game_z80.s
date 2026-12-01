@@ -239,364 +239,7 @@ _LABEL_4EA_:
 	otir
 	jp _LABEL_27D3_
 ; ---- engine/stage_manager.inc
-_LABEL_50A_:
-	ld a,(0xC16F)
-	ld hl,#_DATA_513_
-	jp _LABEL_1AE6_
-_DATA_513_:
-	.dw _LABEL_51F_,_LABEL_547_,_LABEL_5BC_,_LABEL_5F3_,_LABEL_6CE_,_LABEL_64F_
-_LABEL_51F_:
-	xor a,a
-	ld hl,(0xC15F)
-	ld de,#0x001A
-	sbc hl,de
-	ret c
-	ld a,(0xC152)
-	bit 3,a
-	ret z
-	ld iy,#0xC4C0
-	bit 7,0(iy)
-	ret nz
-	ld 0(iy),#0x80
-	ld 2(iy),#0x0E
-	ld hl,#0x0000
-	ld (0xC15F),hl
-	ret
-_LABEL_547_:
-	ld a,(0xC170)
-	dec a
-	jr z,al_p1_6
-	ld a,#0x01
-	ld (0xC170),a
-	ld a,#0x80
-	ld (0xC5E0),a
-	ld (0xC600),a
-	ld a,#0x30
-	ld (0xC5FF),a
-	ld (0xC61F),a
-	ld hl,#0xC152
-	set 3,(hl)
-	call _LABEL_94A_
-	call _LABEL_692_
-	ld hl,#0xC000
-	set 2,(hl)
-al_p1_6:
-	ld hl,(0xC171)
-	dec hl
-	ld (0xC171),hl
-	ld a,l
-	or a,h
-	ret nz
-	xor a,a
-	ld (0xC16F),a
-	ld (0xC170),a
-	ld (0xC18B),a
-	ld (0xC31F),a
-	ld ix,#0xC4C0
-	call _LABEL_A40_
-	ld hl,#_DATA_5B9_
-	ld de,#0xC177
-	ld bc,#0x0003
-	ldir
-	ld hl,#0x012C
-	ld (0xC186),hl
-	ld a,#0x48
-	ld (0xC188),a
-	ld a,(0xC152)
-	bit 5,a
-	jr nz,al_p1_7
-	ld a,#0x83
-	ld (0xDE00),a
-	ret
-al_p1_7:
-	ld a,#0x84
-	ld (0xDE00),a
-	ret
-_DATA_5B9_:
-	.db 0x80,0x01,0x00
-_LABEL_5BC_:
-	ld hl,#0xC170
-	ld a,(hl)
-	dec a
-	jr z,al_p1_8
-	dec a
-	jr z,al_p2_3
-	ld (hl),#0x01
-	ld hl,#0xC177
-	res 7,(hl)
-	ld hl,#0xC152
-	res 3,(hl)
-al_p1_8:
-	ld hl,#0xC3E0
-	ld b,#0x10
-	call _LABEL_F99_
-	ret nz
-	ld a,#0x02
-	ld (0xC170),a
-	ld a,#0x01
-	ld (0xC31F),a
-al_p2_3:
-	ld a,(0xC31F)
-	bit 7,a
-	ret z
-	ld a,#0x02
-	ld (0xC16E),a
-	jp al_p3_2
-_LABEL_5F3_:
-	ld hl,#0xC170
-	ld a,(hl)
-	dec a
-	jr z,al_p1_9
-	dec a
-	jr z,al_p2_4
-	ld (hl),#0x01
-	ld hl,#0xC177
-	res 7,(hl)
-	ld hl,#0xC152
-	res 3,(hl)
-al_p1_9:
-	ld hl,#0xC3E0
-	ld b,#0x10
-	call _LABEL_F99_
-	ret nz
-	ld a,#0x02
-	ld (0xC170),a
-	ld a,#0x02
-	ld (0xC31F),a
-al_p2_4:
-	ld a,(0xC31F)
-	bit 7,a
-	ret z
-	ld a,#0x01
-	ld (0xC16E),a
-al_p3_2:
-	ld hl,#0xC159
-	ld c,(hl)
-	inc hl
-	ld b,(hl)
-	inc hl
-	ld de,#0xC159
-	ld a,(hl)
-	ld (de),a
-	inc hl
-	inc de
-	ld a,(hl)
-	ld (de),a
-	inc de
-	ex de,hl
-	ld (hl),c
-	inc hl
-	ld (hl),b
-	xor a,a
-	ld (0xC170),a
-	ld (0xC16F),a
-	ld hl,#0x0001
-	ld (0xC171),hl
-	ld a,#0x00
-	ld (0xDE00),a
-	ret
-_LABEL_64F_:
-	ld hl,#0xC3E0
-	ld b,#0x10
-	call _LABEL_F99_
-	ret nz
-	ld hl,#0xC152
-	res 3,(hl)
-	ld ix,#0xC3E0
-	ld 0(ix),#0x82
-	ld 22(ix),#0x04
-	ld 2(ix),#0x12
-	ld 13(ix),#0x70
-	ld 16(ix),#0xD0
-	ld 4(ix),#0x4B
-	ld 31(ix),#0x09
-	ld hl,#0x0100
-	ld 20(ix),l
-	ld 21(ix),h
-	ld 29(ix),#0x10
-	xor a,a
-	ld 23(ix),a
-	ld (0xC16F),a
-	ret
-_LABEL_692_:
-	ld iy,#0xC300
-	ld a,0(iy)
-	and a,#0x07
-	or a,#0x80
-	ld 0(iy),a
-	ld 13(iy),#0x60
-	ld 16(iy),#0x08
-	ret
-_LABEL_6A9_:
-	ld a,#0xC0
-	ld (0xC4C0),a
-	ld a,#0x50
-	ld (0xC4C2),a
-	ld a,#0x80
-	ld (0xC300),a
-	ld a,#0x00
-	ld (0xC302),a
-	ld a,#0x03
-	ld (0xC31F),a
-	ld a,#0x95
-	ld (0xDE00),a
-	ld hl,#0x0120
-	ld (0xC171),hl
-	ret
-_LABEL_6CE_:
-	ld hl,#0xC3E0
-	ld b,#0x10
-	call _LABEL_F99_
-	ret nz
-	ld hl,#0xC000
-	res 2,(hl)
-	bit 5,(hl)
-	jp nz,_LABEL_75F_
-	ld a,(0xC170)
-	dec a
-	jp z,_LABEL_747_
-	dec a
-	jp z,al_p2_5
-	ld a,#0x01
-	ld (0xC13F),a
-	ld (0xC13E),a
-	ld a,(0xC15D)
-	dec a
-	ld (0xC15D),a
-	jr nz,al_p1_10
-	res 6,(hl)
-	ld a,#0x01
-	ld (0xC170),a
-	ld hl,#0x0078
-	ld (0xC171),hl
-	ret
-al_p1_10:
-	bit 7,(hl)
-	jp z,_LABEL_7F1_
-al_p2_5:
-	res 4,(hl)
-	set 5,(hl)
-	ld a,#0x01
-	ld (0xC301),a
-	ld a,#0x01
-	ld (0xC13F),a
-	ld (0xC13E),a
-	ld a,#0x82
-	ld (0xC168),a
-	ld a,(0xC152)
-	and a,#0x20
-	ld (0xC200),a
-	ld hl,#0xC153
-	ld de,#0xC201
-	ld bc,#0x0015
-	ldir
-	ld hl,#0xC220
-	ld de,#0xC152
-	ld bc,#0x0016
-	ldir
-	jp _LABEL_7DD_
-_LABEL_747_:
-	ld hl,(0xC171)
-	dec hl
-	ld (0xC171),hl
-	ld a,l
-	or a,h
-	ret nz
-	ld a,(0xC000)
-	bit 7,a
-	jp z,_LABEL_811_
-	ld a,#0x02
-	ld (0xC170),a
-	ret
-_LABEL_75F_:
-	ld a,(0xC170)
-	dec a
-	jp z,_LABEL_7C5_
-	dec a
-	jp z,al_p2_6
-	ld a,#0x01
-	ld (0xC13F),a
-	ld (0xC13E),a
-	ld a,(0xC15D)
-	dec a
-	ld (0xC15D),a
-	jr nz,al_p1_11
-	res 7,(hl)
-	ld a,#0x01
-	ld (0xC170),a
-	ld hl,#0x0078
-	ld (0xC171),hl
-	ret
-al_p1_11:
-	bit 6,(hl)
-	jp z,_LABEL_7F1_
-al_p2_6:
-	res 5,(hl)
-	set 4,(hl)
-	ld a,#0x00
-	ld (0xC301),a
-	ld a,#0x01
-	ld (0xC13F),a
-	ld (0xC13E),a
-	ld a,#0x81
-	ld (0xC168),a
-	ld a,(0xC152)
-	and a,#0x20
-	ld (0xC220),a
-	ld hl,#0xC153
-	ld de,#0xC221
-	ld bc,#0x0015
-	ldir
-	ld hl,#0xC200
-	ld de,#0xC152
-	ld bc,#0x0016
-	ldir
-	jp _LABEL_7DD_
-_LABEL_7C5_:
-	ld hl,(0xC171)
-	dec hl
-	ld (0xC171),hl
-	ld a,l
-	or a,h
-	ret nz
-	ld a,(0xC000)
-	bit 6,a
-	jp z,_LABEL_811_
-	ld a,#0x02
-	ld (0xC170),a
-	ret
-_LABEL_7DD_:
-	ld a,#0x01
-	ld hl,#0xC152
-	bit 5,(hl)
-	jr z,al_p1_12
-	ld a,#0x02
-al_p1_12:
-	ld (0xC16E),a
-	xor a,a
-	ld (0xC16F),a
-	jr al_p1_13
-_LABEL_7F1_:
-	ld a,#0x01
-	ld (0xC16F),a
-	xor a,a
-	ld (0xC16E),a
-al_p1_13:
-	ld hl,#0xC174
-	ld a,(hl)
-	ld (hl),#0xE0
-	inc hl
-	ld (hl),a
-	xor a,a
-	ld (0xC170),a
-	ld a,(0xC000)
-	bit 3,a
-	jp nz,_LABEL_2543_
-	jp _LABEL_6A9_
-_LABEL_811_:
-	ld a,#0x85
-	ld (0xC003),a
-	ret
+; (stage sequencer $050A-$0816 now lives in engine/stage_manager.c)
 ; ---- engine/map_manager.inc
 _LABEL_817_:
 	ld hl,#0xC18B
@@ -767,48 +410,7 @@ al_p2_8:
 	ld a,#0x05
 	ld (0xC16F),a
 	ret
-_LABEL_934_:
-	ld a,(0xC177)
-	rlca
-	ret nc
-	ld hl,(0xC186)
-	dec hl
-	ld (0xC186),hl
-	ld a,l
-	or a,h
-	jr nz,al_p4_2
-	ld hl,#0x01C2
-	ld (0xC186),hl
-_LABEL_94A_:
-	ld hl,#0xC15A
-	inc (hl)
-	ld a,(hl)
-	cp a,#0x10
-	jr c,al_p4_2
-	ld (hl),#0x00
-	ld a,(0xC159)
-	inc a
-	ld hl,#0xC152
-	bit 5,(hl)
-	jr nz,al_p1_18
-	cp a,#0x09
-	jr c,al_p3_3
-	jr al_p2_9
-al_p1_18:
-	cp a,#0x03
-	jr c,al_p3_3
-al_p2_9:
-	xor a,a
-al_p3_3:
-	ld (0xC159),a
-al_p4_2:
-	ld hl,#0xC188
-	dec (hl)
-	ret nz
-	ld (hl),#0x48
-	ld hl,#0xC185
-	set 7,(hl)
-	ret
+; ($0934 and $094A now live in engine/map_manager.c)
 _LABEL_97B_:
 	ld hl,#0xC177
 	bit 7,(hl)
@@ -940,21 +542,21 @@ _LABEL_A34_:
 	call _LABEL_A40_
 	pop ix
 	ret
-_LABEL_A40_:
-	res 7,0(ix)
+; $0A40 is C now (object/sprite_object.c); IX = object. Shim keeps the Z80 contract: all
+; registers preserved except A (=0) and F (Z set), as after the original "xor a".
+_LABEL_A40_::
+	push bc
+	push de
+	push hl
+	push iy
+	push ix
+	pop hl
+	call _sprite_object_clear
+	pop iy
+	pop hl
+	pop de
+	pop bc
 	xor a,a
-	ld 3(ix),a
-	ld 4(ix),a
-	ld 10(ix),a
-	ld 11(ix),a
-	ld 12(ix),a
-	ld 13(ix),#0xE0
-	ld 15(ix),a
-	ld 16(ix),#0xF8
-	ld 18(ix),a
-	ld 19(ix),a
-	ld 20(ix),a
-	ld 21(ix),a
 	ret
 _LABEL_A6C_:
 	ld a,4(ix)
@@ -1591,16 +1193,22 @@ al_m1_9:
 	ret z
 	djnz al_m1_9
 	ret
-_LABEL_F99_:
+; $0F99 is C now (engine/pool_manager.c); HL = first slot, B = count. Returns Z set when no slot
+; is active (NZ when one is). Preserves BC/DE/HL/IX/IY; A is clobbered (callers only test Z).
+_LABEL_F99_::
+	push bc
+	push de
 	push hl
-al_m1_10:
-	bit 7,(hl)
-	jr nz,al_p1_45
-	ld de,#0x0020
-	add hl,de
-	djnz al_m1_10
-al_p1_45:
+	push iy
+	ld a,b
+	push af
+	inc sp
+	call _pool_any_active
+	pop iy
 	pop hl
+	pop de
+	pop bc
+	and a,a
 	ret
 ; ---- engine/collision_manager.inc
 _LABEL_10B7_:
@@ -6566,20 +6174,6 @@ _orig_screen_setup::
 	pop iy
 	pop ix
 	ret
-_orig_stage_sequencer::
-	push ix
-	push iy
-	call _LABEL_50A_
-	pop iy
-	pop ix
-	ret
-_orig_stage_start::
-	push ix
-	push iy
-	call _LABEL_6A9_
-	pop iy
-	pop ix
-	ret
 _orig_map_trigger::
 	push ix
 	push iy
@@ -6591,13 +6185,6 @@ _orig_map_next::
 	push ix
 	push iy
 	call _LABEL_835_
-	pop iy
-	pop ix
-	ret
-_orig_stage_timer::
-	push ix
-	push iy
-	call _LABEL_934_
 	pop iy
 	pop ix
 	ret
