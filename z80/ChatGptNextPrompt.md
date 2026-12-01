@@ -46,3 +46,86 @@ Please act as my technical partner throughout this project.
 Prioritise accuracy, cost efficiency and preservation of the original Z80 game logic.
 
 Do not rush ahead or assume that a phase has been completed until we have verified it together.
+
+
+
+WONDERBOY
+What changes with a 128KB game?
+
+The main difference is complexity.
+
+A 128KB ROM may use multiple 16KB ROM banks mapped into the Z80 address space.
+
+This introduces additional things to investigate:
+
+    ROM bank switching.
+
+    Bank register locations.
+
+    Which routines exist in which banks.
+
+    Whether routines call code in another bank.
+
+    Whether data is accessed from different banks.
+
+    Whether graphics data is banked.
+
+    How the game manages bank switching safely.
+
+Remember that a 128KB ROM does not mean the Z80 can directly address 128KB simultaneously. The SMS uses a 16-bit address space, with cartridge banking controlling which ROM sections are visible.
+
+This makes memory_map.md and call_graph.md particularly important.
+
+
+Reusuable template
+SMS_Reverse_Engineering/
+│
+├── Master_Guides/
+│   ├── Sega_Master_System_Reverse_Engineering_Guide.md
+│   └── Transbot_AI_Reverse_Engineering_Workflow.md
+│
+├── Games/
+│   │
+│   ├── Transbot/
+│   │   ├── main.asm
+│   │   ├── Transbot.sms
+│   │   ├── data/
+│   │   ├── reverse_engineering/
+│   │   └── reconstructed_code/
+│   │
+│   └── WonderBoy/
+│       ├── main.asm
+│       ├── WonderBoy.sms
+│       ├── data/
+│       ├── reverse_engineering/
+│       └── reconstructed_code/
+
+
+
+One improvement I'd make for future games
+
+I'd add one more Markdown file to every project:
+
+rom_banking.md
+
+This would document:
+
+    Total ROM size.
+
+    Number of ROM banks.
+
+    Bank sizes.
+
+    Bank-switching registers.
+
+    Bank-to-address mappings.
+
+    Bank-dependent routines.
+
+    Bank-dependent graphics and data.
+
+    Any RAM-based banking or mapper-specific behaviour.
+
+For a simple 32KB game, it may contain very little information. For a larger game, it could become essential.
+
+Also, don't assume every 128KB game uses the same mapper configuration. Establish it from the ROM and hardware evidence.	
